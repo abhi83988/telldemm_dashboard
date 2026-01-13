@@ -113,6 +113,13 @@ const navItems: NavItem[] = [
   },
   {
     icon: <PlugInIcon />,
+    name: "Community",
+    subItems: [
+      { name: "Manage Community", path: "/community/manage", pro: false },
+    ],
+  },
+  {
+    icon: <PlugInIcon />,
     name: "Moderation",
     subItems: [
       { name: "Content Flags", path: "/moderation/flags", pro: false },

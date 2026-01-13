@@ -235,6 +235,62 @@ export type ChannelMembersResponse = {
   };
 };
 
+// ---------------- COMMUNITY TYPES ----------------
+
+export type Community = {
+  community_id: number;
+  community_name: string;
+  description: string;
+  created_by: number;
+  created_at: string;
+  community_dp: string | null;
+  is_public: number;
+  max_members: number;
+  can_edit_dp: number;
+  can_add_members: number;
+  can_add_groups: number;
+  firebase_community_id: string;
+  creator_name: string;
+  admin_count?: number;
+  member_count?: number;
+  total_members?: number;
+  group_count?: number;
+};
+
+export type CommunityMember = {
+  member_id: number;
+  user_id: number;
+  role_id: number;
+  joined_at: string;
+  is_active: number;
+  removed_at: string | null;
+  name: string;
+  email: string;
+  member_dp: string | null;
+  role_name: string;
+};
+
+export type CommunityGroup = {
+  community_group_id: number;
+  group_id: number;
+  added_at: string;
+  deleted_at: string | null;
+  delete_status: number;
+  group_name: string;
+  group_dp: string | null;
+  group_created_at: string;
+  firebase_group_id: string;
+  member_count: number;
+};
+
+export type Pagination = {
+  page: number;
+  limit: number;
+  totalPages: number;
+  totalCount: number;
+};
+
+
 
 
 // export type 
@@ -523,4 +579,105 @@ export const fetchChannelMembers = async (
   }
 };
 
+// Fetch all communities (paginated)
+export const fetchCommunities = async (
+  page: number = 1,
+  limit: number = 10
+): Promise<{ communities: Community[]; pagination: Pagination }> => {
+  try {
+    const response = await apiClient.get(
+      `${BASE_URL}/communities?page=${page}&limit=${limit}`,
+      { headers: getAuthHeaders() }
+    );
 
+    return {
+      communities: response.data.communities,
+      pagination: response.data.pagination,
+    };
+  } catch (error) {
+    console.error("Error fetching communities:", error);
+    throw error;
+  }
+};
+
+
+// Fetch single community detail
+export const fetchCommunityDetail = async (
+  communityId: number
+): Promise<Community> => {
+  try {
+    const response = await apiClient.get(
+      `${BASE_URL}/communities/${communityId}`,
+      { headers: getAuthHeaders() }
+    );
+
+    return response.data.community;
+  } catch (error) {
+    console.error(`Error fetching community ${communityId}:`, error);
+    throw error;
+  }
+};
+
+// Fetch community members (paginated)
+export const fetchCommunityMembers = async (
+  communityId: number,
+  page: number = 1,
+  limit: number = 10
+): Promise<{
+  communityInfo: {
+    member_dp(member_dp: any): unknown;
+    community_id: number;
+    community_name: string;
+    community_dp: string | null;
+  };
+  members: CommunityMember[];
+  pagination: Pagination;
+}> => {
+  try {
+    const response = await apiClient.get(
+      `${BASE_URL}/communities/${communityId}/members?page=${page}&limit=${limit}`,
+      { headers: getAuthHeaders() }
+    );
+
+    return {
+      communityInfo: response.data.communityInfo,
+      members: response.data.members,
+      pagination: response.data.pagination,
+    };
+  } catch (error) {
+    console.error(`Error fetching members for community ${communityId}:`, error);
+    throw error;
+  }
+};
+
+
+// Fetch community groups (paginated)
+export const fetchCommunityGroups = async (
+  communityId: number,
+  page: number = 1,
+  limit: number = 10
+): Promise<{
+  communityInfo: {
+    community_id: number;
+    community_name: string;
+    community_dp: string | null;
+  };
+  groups: CommunityGroup[];
+  pagination: Pagination;
+}> => {
+  try {
+    const response = await apiClient.get(
+      `${BASE_URL}/communities/${communityId}/groups?page=${page}&limit=${limit}`,
+      { headers: getAuthHeaders() }
+    );
+
+    return {
+      communityInfo: response.data.communityInfo,
+      groups: response.data.groups,
+      pagination: response.data.pagination,
+    };
+  } catch (error) {
+    console.error(`Error fetching groups for community ${communityId}:`, error);
+    throw error;
+  }
+};

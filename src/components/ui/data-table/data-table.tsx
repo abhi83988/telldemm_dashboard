@@ -28,6 +28,7 @@ interface DataTableProps<TData, TValue> {
   data: TData[];
   onUpdateUser?: (userId: number, updatedUser: TData) => void;
   onMemberCountClick?: (channelId: number) => void;
+  onGroupCountClick?: (communityId: number) => void;
 }
 
 export function DataTable<TData, TValue>({
@@ -35,6 +36,7 @@ export function DataTable<TData, TValue>({
   data,
   onUpdateUser,
   onMemberCountClick,
+  onGroupCountClick
 }: DataTableProps<TData, TValue>) {
   const [tableData, setTableData] = useState<TData[]>(data);
 
@@ -68,6 +70,7 @@ export function DataTable<TData, TValue>({
         onUpdateUser(userId, updatedUser);
       } : undefined,
       onMemberCountClick,
+      onGroupCountClick,
     },
   });
 
