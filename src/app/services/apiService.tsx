@@ -625,7 +625,6 @@ export const fetchCommunityMembers = async (
   limit: number = 10
 ): Promise<{
   communityInfo: {
-    member_dp(member_dp: any): unknown;
     community_id: number;
     community_name: string;
     community_dp: string | null;

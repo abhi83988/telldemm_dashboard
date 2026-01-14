@@ -1,16 +1,8 @@
 "use client";
 
-import { ColumnDef, RowData } from "@tanstack/react-table";
+import { ColumnDef } from "@tanstack/react-table";
 import { formatDistanceToNow } from "date-fns";
 import Button from "@/components/ui/button/Button";
-
-declare module "@tanstack/react-table" {
-  interface TableMeta<TData extends RowData> {
-    onMemberCountClick?: (communityId: number) => void;
-    onCommunityNameClick?: (communityId: number) => void;
-    onGroupCountClick?: (communityId: number) => void;
-  }
-}
 
 export type Community = {
   community_id: number;
@@ -97,7 +89,7 @@ export const columns: ColumnDef<Community>[] = [
       );
     },
   },
-   {
+  {
     accessorKey: "group_count",
     header: "Group Count",
     cell: ({ row, table }) => {

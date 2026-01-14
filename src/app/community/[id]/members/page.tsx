@@ -11,6 +11,8 @@ import {
   CommunityMember,
 } from "../../../services/apiService";
 
+import { Row } from "@tanstack/react-table";
+
 type TableMember = {
   id: number;
   community_id: number;
@@ -23,7 +25,7 @@ type TableMember = {
   name: string;
   email: string;
   member_id?: number;
-  member_dp?: string | null; // ✅ Added
+  member_dp?: string | null;
 };
 
 export default function CommunityMembersPage() {
@@ -64,7 +66,7 @@ export default function CommunityMembersPage() {
             name: m.name,
             email: m.email,
             member_id: m.member_id,
-            member_dp: m.member_dp, // ✅ Added
+            member_dp: m.member_dp,
           })
         );
 
@@ -85,51 +87,57 @@ export default function CommunityMembersPage() {
     };
   }, [communityId]);
 
+  // ⭐ FIXED: Removed ALL "any"
   const columns = [
     {
       id: "sno",
       header: "S.No",
-      cell: ({ row }: any) => row.index + 1,
+      cell: ({ row }: { row: Row<TableMember> }) => row.index + 1,
     },
     { accessorKey: "name", header: "Name" },
     { accessorKey: "email", header: "Email" },
     { accessorKey: "user_id", header: "User ID" },
     { accessorKey: "role_id", header: "Role ID" },
     { accessorKey: "role_name", header: "Role" },
+
     {
       accessorKey: "joined_at",
       header: "Joined At",
-      cell: ({ row }: any) =>
+      cell: ({ row }: { row: Row<TableMember> }) =>
         row.original.joined_at
           ? new Date(row.original.joined_at).toLocaleString()
           : "—",
     },
+
     {
       accessorKey: "is_active",
       header: "Active",
-      cell: ({ row }: any) => (row.original.is_active ? "Yes" : "No"),
+      cell: ({ row }: { row: Row<TableMember> }) =>
+        row.original.is_active ? "Yes" : "No",
     },
-      {
+
+    {
       accessorKey: "member_id",
       header: "Member ID",
     },
+
     {
       accessorKey: "member_dp",
       header: "MEMBER DP",
-      cell: ({ row }: any) => (
-        <div className="h-10 w-10 relative rounded-full overflow-hidden aspect-square block shrink-0">
-      {row.original.member_dp ? (
-          <Image
-            src={row.original.member_dp}
-            alt="DP"
-             fill
-          className="object-cover"
-          />
-      ) : (
-        <div className="h-full w-full bg-gray-200" />
-      )}
-    </div>
-        ),
+      cell: ({ row }: { row: Row<TableMember> }) => (
+        <div className="h-10 w-10 relative rounded-full overflow-hidden aspect-square">
+          {row.original.member_dp ? (
+            <Image
+              src={row.original.member_dp}
+              alt="DP"
+              fill
+              className="object-cover"
+            />
+          ) : (
+            <div className="h-full w-full bg-gray-200" />
+          )}
+        </div>
+      ),
     },
 
     { accessorKey: "removed_at", header: "Removed At" },
@@ -141,21 +149,24 @@ export default function CommunityMembersPage() {
         pageTitle="Community Members"
         parent={{ label: "Communities", href: "/community/manage" }}
       />
+
       <button
-  onClick={() => {
-    if (window.history.length > 1) {
-      router.back();
-    } else {
-      router.push("/community");
-    }
-  }}
-  className="inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"
->
-  <ArrowLeft className="h-4 w-4" />
-  Back
-</button>
+        onClick={() => {
+          if (window.history.length > 1) {
+            router.back();
+          } else {
+            router.push("/community");
+          }
+        }}
+        className="inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        Back
+      </button>
 
       <div className="rounded-2xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-white/[0.03]">
+
+        {/* TOP BLOCK */}
         <div className="mb-6 flex items-center gap-3">
           {communityDp ? (
             <Image
@@ -181,6 +192,7 @@ export default function CommunityMembersPage() {
           </div>
         </div>
 
+        {/* TABLE CONTENT */}
         {loading ? (
           <p>Loading...</p>
         ) : error ? (
