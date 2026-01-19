@@ -9,27 +9,6 @@ import Notifications from "./components/Notifications";
 import QuickActions from "./components/QuickActions";
 import UserManagement from "./components/UserManagement";
 
-// 🔐 Helper to validate token using your backend
-async function validateToken(token: string) {
-  try {
-    const res = await fetch("https://apps.ekarigar.com/backend/admin/users", {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
-      cache: "no-store", // don’t cache auth check
-    });
-
-    // 401 → token invalid / expired
-    if (res.status === 401) return false;
-
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 // 🔐 Secure server component
 export default async function Dashboard() {
   // 1️⃣ Get token from cookies (server-side)
@@ -40,13 +19,7 @@ export default async function Dashboard() {
     redirect("/Login");
   }
 
-  // 3️⃣ Validate token with backend
-  const isValid = await validateToken(token);
-  if (!isValid) {
-    redirect("/Login");
-  }
-
-  // 4️⃣ Token valid → render dashboard
+  // 3️⃣ Token exists → render dashboard
   return (
     <div className="p-6 bg-gray-100 min-h-screen">
       <h1 className="text-2xl font-bold mb-4">Dashboard</h1>
