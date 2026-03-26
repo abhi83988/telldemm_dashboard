@@ -680,3 +680,147 @@ export const fetchCommunityGroups = async (
     throw error;
   }
 };
+
+// ---------------- MODERATION TYPES ----------------
+
+export type Report = {
+  id: number;
+  reporter_id: number;
+  reported_user_id: number;
+  room_id: string;
+  chat_type: "private" | "group";
+  chat_title: string;
+  category: string;
+  category_id: number;
+  description: string;
+  reporter_snapshot: {
+    name: string;
+    phone: string;
+  };
+  reported_snapshot: {
+    name: string;
+    phone: string;
+    avatar: string;
+  };
+  status: "pending" | "resolved";
+  resolution_action: string | null;
+  created_at: string;
+  updated_at: string;
+  deleted_at: string | null;
+  reporter_name: string;
+  reported_user_name: string | null;
+  category_name: string;
+};
+
+export type EvidenceItem = {
+  id: number;
+  report_id: number;
+  message_id: string;
+  sender_id: number;
+  content: string;
+  message_type: string;
+  sent_at: string;
+  created_at: string;
+};
+
+export type ReportDetail = Report & {
+  evidence: EvidenceItem[];
+  auditLogs: {
+    id: number;
+    report_id: number;
+    admin_id: number;
+    action: string;
+    details: string;
+    created_at: string;
+  }[];
+};
+
+export type ReportAnalytics = {
+  categoryStats: {
+    category_id: number;
+    category_name: string;
+    count: number;
+  }[];
+  statusStats: {
+    status: "pending" | "resolved";
+    count: number;
+  }[];
+};
+
+export type UpdateReportStatusPayload = {
+  status: "resolved";
+  resolutionAction: "ban" | "warn" | "dismiss";
+  details: string;
+};
+
+// ---------------- MODERATION API CALLS ----------------
+
+export const fetchReports = async (
+  status: "pending" | "resolved" = "pending",
+  page: number = 1,
+  limit: number = 10
+): Promise<{ reports: Report[]; total: number; page: string; limit: string }> => {
+  try {
+    const response = await apiClient.get(
+      `${BASE_URL}/reports?status=${status}&page=${page}&limit=${limit}`,
+      { headers: getAuthHeaders() }
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching reports:", error);
+    throw error;
+  }
+};
+
+export const fetchReportDetail = async (reportId: number): Promise<ReportDetail> => {
+  try {
+    const response = await apiClient.get(`${BASE_URL}/reports/${reportId}`, {
+      headers: getAuthHeaders(),
+    });
+    return response.data.data;
+  } catch (error) {
+    console.error(`Error fetching report detail for report ${reportId}:`, error);
+    throw error;
+  }
+};
+
+export const updateReportStatus = async (
+  reportId: number,
+  payload: UpdateReportStatusPayload
+): Promise<{ success: boolean; message: string }> => {
+  try {
+    const response = await apiClient.patch(
+      `${BASE_URL}/reports/${reportId}/status`,
+      payload,
+      { headers: getAuthHeaders() }
+    );
+    return response.data;
+  } catch (error) {
+    console.error(`Error updating status for report ${reportId}:`, error);
+    throw error;
+  }
+};
+
+export const fetchReportAnalytics = async (): Promise<ReportAnalytics> => {
+  try {
+    const response = await apiClient.get(`${BASE_URL}/reports-analytics`, {
+      headers: getAuthHeaders(),
+    });
+    return response.data.data;
+  } catch (error) {
+    console.error("Error fetching report analytics:", error);
+    throw error;
+  }
+};
+
+export const deleteReport = async (reportId: number): Promise<{ success: boolean; message: string }> => {
+  try {
+    const response = await apiClient.delete(`${BASE_URL}/reports/${reportId}`, {
+      headers: getAuthHeaders(),
+    });
+    return response.data;
+  } catch (error) {
+    console.error(`Error deleting report ${reportId}:`, error);
+    throw error;
+  }
+};

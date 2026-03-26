@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useSidebar } from "../context/SidebarContext";
 import {
+  AlertIcon,
   BoxCubeIcon,
   // CalenderIcon,
   ChevronDownIcon,
@@ -119,21 +120,22 @@ const navItems: NavItem[] = [
     ],
   },
   {
-    icon: <PlugInIcon />,
+    icon: <AlertIcon />,
     name: "Moderation",
     subItems: [
-      { name: "Content Flags", path: "/moderation/flags", pro: false },
-      { name: "User Bans", path: "/moderation/bans", pro: false },
+      { name: "User Reports", path: "/moderation/reports" },
+      // { name: "Content Flags", path: "/moderation/flags", pro: false },
+      // { name: "User Bans", path: "/moderation/bans", pro: false },
     ],
   },
-  {
-    icon: <PieChartIcon />,
-    name: "Reports",
-    subItems: [
-      { name: "User Activity", path: "/reports/user-activity", pro: false },
-      { name: "Message Logs", path: "/reports/message-logs", pro: false },
-    ],
-  },
+  // {
+  //   icon: <PieChartIcon />,
+  //   name: "Reports",
+  //   subItems: [
+  //     { name: "User Activity", path: "/reports/user-activity", pro: false },
+  //     { name: "Message Logs", path: "/reports/message-logs", pro: false },
+  //   ],
+  // },
 ];
 
 const othersItems: NavItem[] = [
