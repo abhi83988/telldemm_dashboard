@@ -28,7 +28,7 @@ export async function middleware(request: NextRequest) {
 
   // Optional: validate token with backend
   try {
-    const response = await fetch('https://apps.ekarigar.com/backend/admin/users', {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/admin/users`, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${token}`,

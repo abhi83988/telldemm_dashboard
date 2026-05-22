@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    domains: ['telldemm-bucket.s3.ap-south-1.amazonaws.com'],
+    domains: [
+      'telldemm-bucket.s3.ap-south-1.amazonaws.com',
+      'example.com'
+    ],
   },
   webpack(config) {
     config.module.rules.push({

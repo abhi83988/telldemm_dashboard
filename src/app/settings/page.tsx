@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 async function validateToken(token: string) {
   try {
-    const res = await fetch("https://apps.ekarigar.com/backend/admin/users", {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/admin/users`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${token}`,

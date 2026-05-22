@@ -124,6 +124,9 @@ const navItems: NavItem[] = [
     name: "Moderation",
     subItems: [
       { name: "User Reports", path: "/moderation/reports" },
+      { name: "Group Reports", path: "/moderation/group-reports" },
+      { name: "Channel Reports", path: "/moderation/channel-reports" },
+      { name: "Community Reports", path: "/moderation/community-reports" },
       // { name: "Content Flags", path: "/moderation/flags", pro: false },
       // { name: "User Bans", path: "/moderation/bans", pro: false },
     ],
