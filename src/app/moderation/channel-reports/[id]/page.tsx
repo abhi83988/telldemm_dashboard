@@ -13,7 +13,6 @@ const ChannelReportDetailPage = () => {
   const [report, setReport] = useState<ChannelReportDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [action, setAction] = useState<'ban' | 'warn' | 'dismiss'>('dismiss');
-  const [notes, setNotes] = useState('');
   const [updating, setUpdating] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
